@@ -1,23 +1,21 @@
 from rest_framework import routers
 from django.urls import path, include
-from .views import PropertyViewSet, RoomViewSet, TenantViewSet, PaymentViewSet, dashboard_summary
-from .views import vacant_rooms_summary, overdue_tenants_summary, property_rent_summary,full_dashboard, send_overdue_emails
+from .views import PropertyViewSet, RoomViewSet, TenantViewSet, PaymentViewSet, DocumentViewSet, SMSLogViewSet, ExpenseViewSet, FinancialDashboardViewSet
+
 
 
 router = routers.DefaultRouter()
-router.register(r'properties', PropertyViewSet)
-router.register(r'room', RoomViewSet)
-router.register(r'tenants', TenantViewSet)
-router.register(r'payment', PaymentViewSet)
+router.register(r'properties', PropertyViewSet,  basename='property')
+router.register(r'room', RoomViewSet, basename='room')
+router.register(r'tenants', TenantViewSet,  basename='tenant')
+router.register(r'payment', PaymentViewSet, basename='payment')
+router.register(r'documents', DocumentViewSet, basename='document')
+router.register(r'smslogs', SMSLogViewSet, basename='smslog')
+router.register(r'expenses', ExpenseViewSet, basename='expense')
+router.register(r'dashboard', FinancialDashboardViewSet, basename='financial-dashboard')
 
 
 urlpatterns = [
     path('', include(router.urls)),
-    path('dashboard/summary/', dashboard_summary),
-    path('dashboard/vacant-rooms/', vacant_rooms_summary),
-    path('dashboard/overdue-tenants/', overdue_tenants_summary),
-    path('dashboard/property_finance/', property_rent_summary),
-    path('dashboard/', full_dashboard),
-    path('send-emails/', send_overdue_emails),
-    path('api-auth/', include('rest_framework.urls', namespace='rest_framework'))
+    
 ]
